@@ -1,0 +1,271 @@
+---
+title: "APLICACIÓN DE MÁXIMOS Y MÍNIMOS PARA LA EMPRESA CREACIONES JUVENILES"
+author: "GRUPO 3"
+format: html
+editor: visual
+fecha: Semana del 14 al 18 de diciembre
+bibliography: "bibliografia CR (1).bib"
+notice: |
+  @*
+---
+
+## INTRODUCCION
+
+A continuación, se presentan dos ejercicios de aplicación de máximos y mínimos relacionados con sus productos. Se utilizarán derivadas para encontrar la cantidad de producción que permite reducir costos y la cantidad de ventas que genera mayores ganancias.
+
+## EJERCICIO 1. MINIMIZACIÓN DEL COSTO PROMEDIO DE CAMISETAS DE FATIGA
+
+### Planteamiento del problema
+
+La empresa Creaciones Juveniles busca mejorar la producción de camisetas de fatiga, tratando de reducir sus costos sin afectar la calidad de las prendas.
+
+Para analizar esta situación, se considera que el costo total de producción está representado por la siguiente función:
+
+$$C(q)=0,04q^2+4q+400$$
+
+Donde:
+
+- **C(q):** costo total de producción en dólares.
+
+- **q**: cantidad de camisetas producidas
+
+**Pregunta:** ¿Cuántas camisetas de fatiga debe producir Creaciones Juveniles para obtener el menor costo promedio por unidad?
+
+## Resolución
+
+### 1. Calculamos el costo promedio
+
+$$\overline C(q)=\frac{C(q)}{q}$$
+
+$$\overline C(q)=\frac{0,04q^2+4q+400}{q}$$
+
+$$\boxed{\overline C(q)=0,04q+4+\frac{400}{q}}$$
+
+### 2. Calculamos la primera derivada
+
+$$\overline C'(q)=0,04-\frac{400}{q^2}$$
+
+### Igualamos a cero:
+
+$$0,04-\frac{400}{q^2}=0$$
+
+$$\frac{400}{q^2}=0,04$$
+
+$$400=0,04q^2$$
+
+$$q^2=\frac{400}{0,04}$$
+
+$$q^2=10000$$
+
+$$\boxed{q=100}$$
+
+### 3. Calculamos la segunda derivada
+
+$$\overline C''(q)=\frac{800}{q^3}$$
+
+Reemplazamos $$q=100$$:
+
+$$\overline C''(100)=\frac{800}{100^3}$$
+
+$$\overline C''(100)=\frac{800}{1000000}$$
+
+$$\boxed{\overline C''(100)=0,0008>0}$$
+
+**Por lo tanto, existe un mínimo.**
+
+### 4. Calculamos el costo promedio mínimo
+
+$$\overline C(100)=0,04(100)+4+\frac{400}{100}$$
+
+$$\overline C(100)=4+4+4$$
+
+$$\boxed{\overline C(100)=\$12}$$
+
+### 5. Calculamos el costo total
+
+$$C(q)=0,04q^2+4q+400$$
+
+$$C(100)=0,04(100)^2+4(100)+400$$
+
+$$C(100)=400+400+400$$
+
+$$\boxed{C(100)=\$1200}$$
+
+## Análisis 
+
+Los resultados muestran que **Creaciones Juveniles debe producir 100 camisetas de fatiga para alcanzar el costo promedio mínimo de \$12 por unidad**, con un costo total de \$1.200. Esto significa que, al producir esa cantidad, la empresa puede aprovechar mejor sus recursos y evitar gastos innecesarios. Si produce menos o más de 100 camisetas, el costo promedio aumenta. Por lo tanto, esta cantidad sería la más conveniente para mantener los costos bajos y mejorar la organización de su producción.
+
+**Gráfica**
+
+```{r}
+# EJERCICIO 1: COSTO PROMEDIO MINIMO
+
+q <- seq(20, 250, by = 1)
+
+C <- 0.04*q + 4 + 400/q
+
+plot(q, C,
+     type = "l",
+     col = "blue",
+     lwd = 3,
+     main = "Costo promedio de camisetas de fatiga",
+     xlab = "Cantidad de camisetas",
+     ylab = "Costo promedio ($)")
+
+# Punto minimo
+points(100, 12, col = "red", pch = 19, cex = 1.5)
+
+text(100, 12, "Minimo (100, 12)",
+     pos = 3, col = "red")
+
+grid()
+```
+
+###  Análisis de la gráfica
+
+La gráfica muestra que el costo promedio de las camisetas disminuye hasta llegar a las 100 unidades, donde alcanza su valor mínimo de \$12. Después de esa cantidad, el costo comienza a aumentar. Esto significa que producir 100 camisetas sería una buena decisión para Creaciones Juveniles, porque permitiría aprovechar mejor sus recursos y reducir los gastos por prenda.
+
+# EJERCICIO 2. MAXIMIZACIÓN DE LA UTILIDAD EN LA VENTA DE BUZOS DE FATIGA
+
+### Planteamiento del problema
+
+La empresa Creaciones Juveniles desea aumentar sus ganancias mediante la venta de buzos de fatiga. Sin embargo, debe considerar que vender más unidades no siempre significa obtener mayores beneficios, ya que también existen costos relacionados con la producción.
+
+Para estudiar esta situación, se considera la siguiente función de precio:
+
+$$p=50-0,1q$$
+
+Y la función de costo total:
+
+$$C(q)=10q+1000$$
+
+Donde:
+
+- **p:** precio de venta por buzo.
+
+- **q:** cantidad de buzos vendidos.
+
+- **c(q):** costo total en dólares.
+
+**Pregunta:** ¿Cuántos buzos de fatiga debe vender Creaciones Juveniles para obtener la máxima utilidad?
+
+## Resolución
+
+### 1. Calculamos el ingreso total
+
+$$I=p\cdot q$$
+
+$$I=(50-0,1q)q$$
+
+$$\boxed{I(q)=50q-0,1q^2}$$
+
+### 2. Calculamos la función de utilidad
+
+$$U=I-C$$
+
+$$U=(50q-0,1q^2)-(10q+1000)$$
+
+$$U=50q-0,1q^2-10q-1000$$
+
+$$\boxed{U(q)=-0,1q^2+40q-1000}$$
+
+### 3. Calculamos la primera derivada
+
+$$U'(q)=-0,2q+40$$
+
+Igualamos a cero:
+
+$$-0,2q+40=0$$
+$$-0,2q=-40$$
+
+$$q=\frac{-40}{-0,2}$$
+
+$$\boxed{q=200}$$
+
+### 4. Calculamos la segunda derivada
+
+$$U''(q)=-0,2$$
+
+**Como:**
+
+$$\boxed{U''(q)=-0,2<0}$$
+
+**Por lo tanto, existe un máximo.**
+
+### 5. Calculamos la utilidad máxima
+
+$$U(200)=-0,1(200)^2+40(200)-1000$$
+
+$$U(200)=-0,1(40000)+8000-1000$$
+
+$$U(200)=-4000+8000-1000$$
+
+$$\boxed{U(200)=\$3000}$$
+
+### 6. Calculamos el precio de venta
+
+$$p=50-0,1q$$
+
+$$p=50-0,1(200)$$
+
+$$p=50-20$$
+
+$$\boxed{p=\$30}$$
+
+### 7. Calculamos el ingreso total
+
+$$I=p\cdot q$$
+
+$$I=30(200)$$
+
+$$\boxed{I=\$6000}$$
+
+### 8. Calculamos el costo total
+
+$$C(q)=10q+1000$$
+
+$$C(200)=10(200)+1000$$
+
+$$C(200)=2000+1000$$
+
+$$\boxed{C(200)=\$3000}$$
+
+## Análisis 
+
+Los resultados indican que **Creaciones Juveniles puede alcanzar una utilidad máxima de \$3.000 al vender 200 buzos de fatiga a \$30 cada uno**. Con esta cantidad, la empresa obtiene ingresos de \$6.000 y tiene costos de \$3.000. Esto demuestra que vender más productos no siempre significa ganar más dinero, ya que después de las 200 unidades la utilidad comienza a disminuir. Por eso, esta cantidad sería la más adecuada para aprovechar las ventas, cubrir los costos y obtener la mayor ganancia posible.
+
+**Gráfica**
+
+```{r}
+# EJERCICIO 2: UTILIDAD MAXIMA
+
+q <- seq(0, 400, by = 1)
+
+U <- -0.1*q^2 + 40*q - 1000
+
+plot(q, U,
+     type = "l",
+     col = "darkgreen",
+     lwd = 3,
+     main = "Utilidad por venta de buzos de fatiga",
+     xlab = "Cantidad de buzos vendidos",
+     ylab = "Utilidad ($)")
+
+# Punto maximo
+points(200, 3000, col = "red", pch = 19, cex = 1.5)
+
+text(200, 3000, "Maximo (200, 3000)",
+     pos = 1, col = "red")
+
+grid()
+```
+
+### Análisis de la gráfica
+
+La gráfica muestra que la utilidad aumenta conforme se venden más buzos, hasta alcanzar su punto máximo de \$3.000 con 200 unidades vendidas. Después de esa cantidad, las ganancias empiezan a disminuir. Esto demuestra que Creaciones Juveniles debe buscar una cantidad adecuada de ventas para obtener mejores beneficios y evitar gastos que reduzcan sus ganancias.
+
+## CONCLUSIÓN 
+
+Mediante estos ejercicios podemos observar que las derivadas son útiles para tomar decisiones dentro de Creaciones Juveniles. En el primer ejercicio, se determinó que producir 100 camisetas de fatiga permite alcanzar el menor costo promedio de \$12 por unidad. En el segundo, se encontró que vender 200 buzos de fatiga permite obtener una utilidad máxima de \$3.000.
+
+Estos resultados muestran que una empresa no solo debe preocuparse por producir o vender más, sino también por encontrar las cantidades adecuadas que le permitan controlar sus costos, aprovechar sus recursos y mejorar sus ganancias.[@creacionesjuveniles]
